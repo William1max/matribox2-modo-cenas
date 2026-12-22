@@ -70,4 +70,4 @@ O hash esperado do resultado está em [docs/hashes.md](docs/hashes.md). Para gra
 ## Licença
 
 Código e documentação deste repositório: MIT (veja [LICENSE](LICENSE)). Firmware de terceiros **não**
-está coberto por esta licença.
+está coberto por esta licença: os `.bin` das Releases seguem os direitos do firmware original (Sonicake / comunidade). A MIT vale só para o código e os textos que escrevemos.
