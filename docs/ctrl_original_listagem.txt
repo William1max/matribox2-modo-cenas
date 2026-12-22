@@ -1,0 +1,22 @@
+QME-100 (Matribox II) - firmware V1.3.0 - rotina que executa o CTRL 1/2/3
+Endereco na imagem: 0x86CA (no arquivo .bin: 0x876A). Tamanho: 194 bytes. Entrada: r0 = indice do CTRL (0,1,2).
+G = estrutura global na RAM (0x2025A518). Colunas: endereco | bytes | instrucao | o que faz
+
+086ca  2de9f047   push {r4-r10,lr}            guarda registradores
+086ce  4d4d       ldr r5,[G]                  r5 = G (estrutura global)
+086d0  0646       mov r6,r0                   r6 = indice do CTRL
+086d4  05eb8607   add.w r7,r5,r6,lsl #2       r7 = G + idx*4
+086d8  05eb0608   add.w r8,r5,r6              r8 = G + idx
+086dc  d5f86002   ldr.w r0,[r5,#0x260]        r0 = mascara de blocos ligados (1 bit por bloco)
+086e0  d7f8e815   ldr.w r1,[r7,#0x5e8]        r1 = mascara de blocos deste CTRL
+086e4  4840       eors r0,r1                  *** INVERTE os blocos do CTRL (a regra de hoje) ***
+086e6  c5f86002   str.w r0,[r5,#0x260]        grava a nova mascara
+086ea  98f8e405   ldrb.w r0,[r8,#0x5e4]       le o estado (ligado/desligado) do CTRL
+086ee..086f6                                   inverte o estado e grava
+086fc  bl 0xc18c / 08700..0870a / bl 0xc194    entra/sai de secao critica e marca "aplicar estado" (G+0xa85=1, G+0xa89=1)
+0870e..08756  laco i = 0..11                   para cada bloco do CTRL, envia ao app o aviso "bloco i mudou" (tag 0x15) via FUN_109d6
+08758..0877c                                   envia ao app o aviso do CTRL (tag 0x0F: indice, estado, mascara)
+08782  movs r0,#1 ; pop ; b.w 0x8e22           devolve 1 e chama a rotina que avisa o app do slot (tag 0x1011)
+
+Trecho que sera substituido no patch V1: as 4 instrucoes de 086dc a 086e6 (inversao da mascara).
+Original, em bytes (14): d5f86002 d7f8e815 4840 c5f86002
