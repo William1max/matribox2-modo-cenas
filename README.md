@@ -37,8 +37,8 @@ Projeto de engenharia reversa do firmware da **Sonicake Matribox II (QME-100)** 
 | `src/sonda_memoria.s` | Firmware de teste para descobrir memória livre (não é o modo cenas) |
 | `tools/` | Monta o código, aplica no firmware e simula no PC antes de gravar |
 
-**Este repositório não contém nenhum arquivo `.bin` de firmware** (são da Sonicake / da comunidade).
-Você precisa do seu próprio arquivo — veja os hashes em [docs/hashes.md](docs/hashes.md).
+**Os arquivos `.bin` ficam nas [Releases](https://github.com/William1max/matribox2-modo-cenas/releases)**, não no código. Eles contêm firmware da Sonicake / da comunidade com a nossa alteração de 194 bytes; os direitos do firmware original são da Sonicake e, se ela pedir, retiramos os arquivos.
+Se preferir montar você mesmo a partir do seu próprio firmware, veja os hashes em [docs/hashes.md](docs/hashes.md).
 
 ## Como reproduzir
 
@@ -70,4 +70,4 @@ O hash esperado do resultado está em [docs/hashes.md](docs/hashes.md). Para gra
 ## Licença
 
 Código e documentação deste repositório: MIT (veja [LICENSE](LICENSE)). Firmware de terceiros **não**
-está coberto e não é distribuído aqui.
+está coberto por esta licença.

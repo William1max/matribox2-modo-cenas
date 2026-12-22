@@ -1,6 +1,6 @@
 # Hashes (SHA-256)
 
-Use para conferir que você está com o arquivo certo. Os `.bin` **não** estão neste repositório.
+Use para conferir que você está com o arquivo certo. Os `.bin` estão nas Releases, não no código.
 
 | Arquivo | SHA-256 |
 |---|---|
